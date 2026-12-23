@@ -135,6 +135,7 @@ export default apiInitializer("1.0", (api) => {
     closeOnBackdrop: settings.popup_close_on_backdrop !== false,
     widthPercent: clampInt(settings.popup_width_percent, 30, 100, 80),
     maxWidth: clampInt(settings.popup_max_width, 320, 1920, 1100),
+    allowPlatformJump: settings.popup_allow_platform_jump !== false,
   });
 
   const onClick = (event) => {

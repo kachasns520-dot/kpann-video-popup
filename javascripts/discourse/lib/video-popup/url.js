@@ -140,6 +140,7 @@ function parseYouTube(url) {
     id: rawId,
     playlistId,
     start: parseStartTime(startParam),
+    orientation: parts[0] === "shorts" ? "portrait" : "landscape",
     sourceUrl: toHttpsUrl(url),
   };
 }

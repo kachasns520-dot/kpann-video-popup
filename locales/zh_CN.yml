@@ -8,11 +8,10 @@ zh_CN:
       popup_width_percent: "弹窗宽度占屏幕宽度的百分比，允许 30 到 100。"
       popup_max_width: "弹窗最大宽度（像素），允许 320 到 1920。"
       popup_close_on_backdrop: "点击播放器周围的黑色区域时关闭弹窗。"
+      popup_allow_platform_jump: "允许点击播放器里的平台标识跳转到 YouTube / 哔哩哔哩。关闭后播放器不能打开站外页面，只能留在弹窗里。"
       popup_categories: "只在列出的分类里生效。填分类 ID 或 slug，多个用 | 分隔。留空等于所有分类都生效。"
       popup_excluded_categories: "这些分类里不生效。填分类 ID 或 slug，多个用 | 分隔。黑名单优先于白名单。"
       popup_excluded_paths: "这些路径前缀下不生效，多个用 | 分隔。例：/c/xianliao|/u|/admin"
   video_popup:
     youtube_title: "YouTube 视频播放器"
     bilibili_title: "哔哩哔哩视频播放器"
-    close: "关闭"
-    open_original: "在原站打开"

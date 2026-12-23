@@ -8,11 +8,10 @@ en:
       popup_width_percent: "Popup width as a percentage of the viewport. Allowed range: 30 to 100."
       popup_max_width: "Maximum popup width in pixels. Allowed range: 320 to 1920."
       popup_close_on_backdrop: "Close the popup when the dark area around the player is clicked."
+      popup_allow_platform_jump: "Allow the player to open the original platform page when its logo or title is clicked. Turn this off to keep viewers inside the popup."
       popup_categories: "Only open the popup in these categories. Use category IDs or slugs separated by |. Leave empty to allow every category."
       popup_excluded_categories: "Never open the popup in these categories. Use category IDs or slugs separated by |. Exclusions win over inclusions."
       popup_excluded_paths: "Never open the popup on these path prefixes, separated by |. Example: /c/chat|/u|/admin"
   video_popup:
     youtube_title: "YouTube video player"
     bilibili_title: "Bilibili video player"
-    close: "Close"
-    open_original: "Open on the original site"

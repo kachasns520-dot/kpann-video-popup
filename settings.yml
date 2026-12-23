@@ -26,6 +26,10 @@ popup_close_on_backdrop:
   default: true
   type: bool
 
+popup_allow_platform_jump:
+  default: true
+  type: bool
+
 popup_categories:
   default: ""
   type: list

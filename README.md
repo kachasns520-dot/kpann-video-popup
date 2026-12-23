@@ -8,9 +8,10 @@ Discourse 主题组件。把帖子正文里的 YouTube 和哔哩哔哩链接改�
 - 支持哔哩哔哩：`BV`、`av`、`player.bilibili.com`、`p` / `page`
 - 只拦帖子正文（`.cooked`）里的链接。onebox 卡片、懒加载播放器、编辑器、聊天、后台一律不碰
 - `Ctrl` / `Cmd` / `Shift` / `Alt` 加点击、中键、右键全部放行
-- 三种关闭方式：ESC、点背景、点关闭按钮
+- 两种关闭方式：ESC、点背景。没有关闭按钮，弹窗只有播放器
 - 关闭时先清空 iframe，再移除节点；焦点还给触发链接
-- 手机竖屏和横屏都不会把关闭按钮挤出屏幕，适配 `safe-area-inset`
+- 手机竖屏和横屏都按视口高度缩放，不切画面，适配 `safe-area-inset`
+- YouTube Shorts 用 9:16 竖屏
 - 深色 / 浅色跟随主题色板
 - 组件文案支持中英文
 
@@ -43,6 +44,7 @@ https://github.com/kachasns520-dot/kpann-video-popup
 | `popup_width_percent` | `80` | 弹窗宽度占视口百分比，30 到 100 |
 | `popup_max_width` | `1100` | 最大宽度（像素），320 到 1920 |
 | `popup_close_on_backdrop` | `true` | 点背景是否关闭 |
+| `popup_allow_platform_jump` | `true` | 是否允许播放器里的平台标识跳转站外。关闭后用 sandbox 拦住 |
 | `popup_categories` | 空 | 只在列出的分类生效。填分类 ID 或 slug，`|` 分隔，留空等于全部 |
 | `popup_excluded_categories` | 空 | 这些分类不生效，黑名单优先于白名单 |
 | `popup_excluded_paths` | 空 | 这些路径前缀不生效，`|` 分隔 |
@@ -100,9 +102,10 @@ npm run lint
 
 ## 已知限制
 
-- 焦点在 iframe 里时，父页面收不到 ESC，这是浏览器跨域限制；用关闭按钮或点背景
+- 焦点在 iframe 里时，父页面收不到 ESC，这是浏览器跨域限制；点背景也能关
 - 自动播放受浏览器策略限制，第一次可能要点一下播放器
 - 视频作者禁止嵌入时，播放器里会显示平台的提示，组件不做额外处理
+- 没有关闭按钮，手机上点弹窗外的边缘关闭
 
 ## 版本
 

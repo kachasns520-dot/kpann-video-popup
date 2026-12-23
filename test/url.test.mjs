@@ -67,6 +67,27 @@ test("YouTube: video plus playlist", () => {
   assert.equal(media.playlistId, "PL1234567890abcdef");
 });
 
+test("YouTube: shorts uses portrait orientation", () => {
+  const media = parseVideoUrl(`https://www.youtube.com/shorts/${YOUTUBE_ID}`);
+  assert.equal(media.orientation, "portrait");
+});
+
+test("YouTube: watch and short links default to landscape", () => {
+  assert.equal(
+    parseVideoUrl(`https://www.youtube.com/watch?v=${YOUTUBE_ID}`).orientation,
+    "landscape"
+  );
+  assert.equal(
+    parseVideoUrl(`https://youtu.be/${YOUTUBE_ID}`).orientation,
+    "landscape"
+  );
+});
+
+test("Bilibili: no portrait orientation", () => {
+  const media = parseVideoUrl(`https://www.bilibili.com/video/${BILIBILI_BV}`);
+  assert.equal(media.orientation, undefined);
+});
+
 test("YouTube: malformed ids are not intercepted", () => {
   for (const value of ["abc", "abcdef", "abcdefghijklmnop", "short!"]) {
     assert.equal(

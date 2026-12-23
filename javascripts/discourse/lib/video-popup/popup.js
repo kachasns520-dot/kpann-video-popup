@@ -1,23 +1,23 @@
-let dialogCounter = 0;
-
 export default class VideoPopup {
   constructor({
     translate,
     closeOnBackdrop = true,
     widthPercent = 80,
     maxWidth = 1100,
+    allowPlatformJump = true,
   }) {
     this.translate = translate;
     this.closeOnBackdrop = closeOnBackdrop;
     this.widthPercent = widthPercent;
     this.maxWidth = maxWidth;
+    this.allowPlatformJump = allowPlatformJump;
 
     this.root = null;
     this.iframe = null;
-    this.closeButton = null;
     this.trigger = null;
     this.scrollY = 0;
     this.savedBodyStyle = null;
+    this.inertElements = [];
   }
 
   get isOpen() {
@@ -31,7 +31,6 @@ export default class VideoPopup {
 
     this.close({ restoreFocus: false });
 
-    const titleId = `dvp-title-${(dialogCounter += 1)}`;
     const titleText = this.translate(
       media.provider === "youtube" ? "youtube_title" : "bilibili_title"
     );
@@ -40,31 +39,14 @@ export default class VideoPopup {
     root.className = "dvp-backdrop";
     root.setAttribute("role", "dialog");
     root.setAttribute("aria-modal", "true");
-    root.setAttribute("aria-labelledby", titleId);
+    root.setAttribute("aria-label", titleText);
+    root.tabIndex = -1;
     root.style.setProperty("--dvp-pct", String(this.widthPercent));
     root.style.setProperty("--dvp-wide", `${this.maxWidth}px`);
 
     const box = document.createElement("div");
-    box.className = "dvp-box";
-
-    const bar = document.createElement("div");
-    bar.className = "dvp-bar";
-
-    const title = document.createElement("div");
-    title.className = "dvp-title";
-    title.id = titleId;
-    title.textContent = titleText;
-
-    const closeButton = document.createElement("button");
-    closeButton.type = "button";
-    closeButton.className = "dvp-close";
-    closeButton.setAttribute("aria-label", this.translate("close"));
-    closeButton.textContent = "\u00d7";
-
-    bar.append(title, closeButton);
-
-    const frame = document.createElement("div");
-    frame.className = "dvp-frame";
+    box.className =
+      media.orientation === "portrait" ? "dvp-box dvp-portrait" : "dvp-box";
 
     const iframe = document.createElement("iframe");
     iframe.className = "dvp-iframe";
@@ -75,36 +57,40 @@ export default class VideoPopup {
     );
     iframe.setAttribute("allowfullscreen", "true");
     iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+
+    // 关掉“允许跳转平台”时用 sandbox 禁止 iframe 打开站外页面。
+    if (!this.allowPlatformJump) {
+      iframe.setAttribute(
+        "sandbox",
+        "allow-scripts allow-same-origin allow-presentation allow-forms"
+      );
+    }
+
     iframe.src = media.embedUrl;
 
-    frame.append(iframe);
-
-    const foot = document.createElement("div");
-    foot.className = "dvp-foot";
-
-    const original = document.createElement("a");
-    original.className = "dvp-original";
-    original.href = media.sourceUrl;
-    original.target = "_blank";
-    original.rel = "noopener noreferrer";
-    original.textContent = this.translate("open_original");
-
-    foot.append(original);
-    box.append(bar, frame, foot);
+    box.append(iframe);
     root.append(box);
-
     root.addEventListener("click", this.handleBackdropClick);
+
+    for (const element of [
+      document.getElementById("main-outlet"),
+      document.querySelector("header"),
+    ]) {
+      if (element && !element.hasAttribute("inert")) {
+        element.setAttribute("inert", "");
+        this.inertElements.push(element);
+      }
+    }
 
     document.body.append(root);
     document.addEventListener("keydown", this.handleKeyDown, true);
 
     this.root = root;
     this.iframe = iframe;
-    this.closeButton = closeButton;
     this.trigger = trigger || null;
 
     this.lockScroll();
-    closeButton.focus({ preventScroll: true });
+    root.focus({ preventScroll: true });
   }
 
   close({ restoreFocus = true } = {}) {
@@ -129,11 +115,15 @@ export default class VideoPopup {
 
     this.root = null;
     this.iframe = null;
-    this.closeButton = null;
     this.trigger = null;
 
     root.remove();
     this.unlockScroll();
+
+    for (const element of this.inertElements) {
+      element.removeAttribute("inert");
+    }
+    this.inertElements = [];
 
     if (restoreFocus && trigger && trigger.isConnected) {
       trigger.focus({ preventScroll: true });
@@ -145,66 +135,17 @@ export default class VideoPopup {
   }
 
   handleBackdropClick = (event) => {
-    if (event.target.closest(".dvp-close")) {
-      this.close();
-      return;
-    }
-
     if (event.target === this.root && this.closeOnBackdrop) {
       this.close();
     }
   };
 
   handleKeyDown = (event) => {
-    if (!this.root) {
-      return;
-    }
-
     if (event.key === "Escape") {
       event.preventDefault();
       this.close();
-      return;
-    }
-
-    if (event.key !== "Tab") {
-      return;
-    }
-
-    const nodes = this.focusableElements();
-    if (!nodes.length) {
-      return;
-    }
-
-    const first = nodes[0];
-    const last = nodes[nodes.length - 1];
-    const active = document.activeElement;
-
-    if (!this.root.contains(active)) {
-      event.preventDefault();
-      first.focus();
-      return;
-    }
-
-    if (event.shiftKey && active === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && active === last) {
-      event.preventDefault();
-      first.focus();
     }
   };
-
-  focusableElements() {
-    if (!this.root) {
-      return [];
-    }
-
-    return Array.from(
-      this.root.querySelectorAll(
-        'a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])'
-      )
-    );
-  }
 
   lockScroll() {
     const body = document.body;
