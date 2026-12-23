@@ -1,0 +1,39 @@
+popup_youtube_enabled:
+  default: true
+  type: bool
+
+popup_bilibili_enabled:
+  default: true
+  type: bool
+
+popup_autoplay:
+  default: true
+  type: bool
+
+popup_width_percent:
+  default: 80
+  type: integer
+  min: 30
+  max: 100
+
+popup_max_width:
+  default: 1100
+  type: integer
+  min: 320
+  max: 1920
+
+popup_close_on_backdrop:
+  default: true
+  type: bool
+
+popup_categories:
+  default: ""
+  type: list
+
+popup_excluded_categories:
+  default: ""
+  type: list
+
+popup_excluded_paths:
+  default: ""
+  type: list
