@@ -85,7 +85,7 @@ frame-src https://www.youtube-nocookie.com https://player.bilibili.com;
 - host 精确白名单，不用通配
 - YouTube ID 固定 11 位，BV 固定 `BV` + 10 位，`av` 只允许数字，`page` 限制 1 到 999
 - iframe 地址只用干净的 ID 重新拼，不把原始 URL 塞进 `src`
-- `referrerpolicy="no-referrer"`，实测 B 站播放器可以正常加载
+- `referrerpolicy="strict-origin-when-cross-origin"`。YouTube 在 `no-referrer` 下会报错误 153（播放器配置错误），B 站两种都能加载，所以取 YouTube 能用的这个值。
 - 外链统一 `rel="noopener noreferrer"`
 - 没有加 `sandbox`：加了会影响全屏和 B 站播放器；这里用「host 白名单 + ID 重建」兜底
 

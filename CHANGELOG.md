@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 - 2026-12-23
+
+### Fixed
+
+- YouTube 在弹窗里报“错误 153（视频播放器配置错误）”。原因是 iframe 用了 `referrerpolicy="no-referrer"`，YouTube 要求带 referrer。改回 `strict-origin-when-cross-origin`，B 站也正常。
+
 ## 1.0.0 - 2026-12-23
 
 ### Fixed

@@ -74,7 +74,7 @@ export default class VideoPopup {
       "autoplay; encrypted-media; fullscreen; picture-in-picture"
     );
     iframe.setAttribute("allowfullscreen", "true");
-    iframe.setAttribute("referrerpolicy", "no-referrer");
+    iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
     iframe.src = media.embedUrl;
 
     frame.append(iframe);
