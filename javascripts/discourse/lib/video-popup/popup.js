@@ -145,6 +145,11 @@ export default class VideoPopup {
   }
 
   handleBackdropClick = (event) => {
+    if (event.target.closest(".dvp-close")) {
+      this.close();
+      return;
+    }
+
     if (event.target === this.root && this.closeOnBackdrop) {
       this.close();
     }
